@@ -60,6 +60,16 @@
         "sort-packages": true,
         "allow-plugins": {
             "php-http/discovery": true
+        },
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "PKSA-wx46-xs88-8np6": {
+                        "on-audit": false,
+                        "reason": "Temporary exception until the SaaSus PHP SDK supports a fixed Jane runtime"
+                    }
+                }
+            }
         }
     },
     "minimum-stability": "dev",
