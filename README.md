@@ -32,6 +32,7 @@ docker compose build
 # Install dependencies and generate the application key
 # (use `run --rm` so these work before the app container can start)
 docker compose run --rm app composer install
+docker compose run --rm app composer update saasus-platform/saasus-sdk-php --with-dependencies
 docker compose run --rm app php artisan key:generate
 
 # Start the containers

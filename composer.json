@@ -11,7 +11,7 @@
         "laravel/framework": "^9.19",
         "laravel/sanctum": "^2.14.1",
         "laravel/tinker": "^2.7",
-        "saasus-platform/saasus-sdk-php": "dev-main",
+        "saasus-platform/saasus-sdk-php": "^1.13.18",
         "vlucas/phpdotenv": "^5.6"
     },
     "require-dev": {
@@ -63,11 +63,5 @@
         }
     },
     "minimum-stability": "dev",
-    "prefer-stable": true,
-    "repositories": {
-        "saasus-platform/saasus-sdk-php": {
-            "type": "vcs",
-            "url": "https://github.com/saasus-platform/saasus-sdk-php"
-        }
-    }
+    "prefer-stable": true
 }
