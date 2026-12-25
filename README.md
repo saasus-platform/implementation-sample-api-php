@@ -32,6 +32,7 @@ docker compose build
 # Install dependencies and generate the application key
 # (use `run --rm` so these work before the app container can start)
 docker compose run --rm app composer install
+docker compose run --rm app composer update saasus-platform/saasus-sdk-php --with-dependencies
 docker compose run --rm app php artisan key:generate
 
 # Start the containers
@@ -43,6 +44,18 @@ Once the containers are running, you can enter the app container with:
 ```
 docker exec -it implementation-sample-api-php-app-1 bash
 ```
+
+## Temporary dependency exception
+
+`composer.json` temporarily allows the update of `jane-php/open-api-runtime`
+despite advisory `PKSA-wx46-xs88-8np6`. The advisory remains visible in
+`composer audit`. The current SaaSus PHP SDK requires a Jane 7.x runtime,
+which is affected by the advisory; the fixed runtime version is outside that
+requirement. Remove this exception after upgrading to an SDK that supports a
+fixed runtime, and update the dependencies.
+
+The Docker image uses PHP 8.1 as a temporary measure for running the sample.
+PHP 8.1 is no longer supported and should not be used for production.
 
 ## Production Note
 
